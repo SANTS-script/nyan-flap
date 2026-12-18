@@ -1,29 +1,4 @@
-/*
-  ============================================================
-  LYRICS TIMELINE — "I Like U" by NIKI
-  ============================================================
-  I can't pre-fill this with the real lyrics (copyright), but
-  the whole karaoke engine in game.js is fully wired up to this
-  array — you just need to fill in the real lines + timestamps.
-  Takes about 10 minutes. Here's how:
 
-  1. Put i-like-u.mp3 in assets/audio/ (see the setup guide).
-  2. Open the mp3 in any player that shows a running time
-     (VLC, your phone's music app, even this game's own player
-     once the file is in place — the progress bar under the
-     lyric box shows the current time as you scrub).
-  3. Every time a new line starts, jot the time in seconds.
-     e.g. a line that starts at 0:14 -> time: 14
-  4. Replace the placeholder "text" strings below with the real
-     line, keeping the "time" you noted. Add/remove objects so
-     you have one entry per line of the song.
-  5. Save this file and reload the page — the box will now
-     highlight each line in sync with the audio, with the
-     previous/next lines faded above and below it.
-
-  The array must stay sorted by "time" (earliest first).
-  ============================================================
-*/
 
 const LYRICS = [
   { time: 0,   text: "🎵 (intro — instrumental)" },
