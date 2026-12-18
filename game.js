@@ -1,7 +1,3 @@
-// =====================================================================
-// NYAN FLAP — game engine
-// =====================================================================
-
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 ctx.imageSmoothingEnabled = false;
@@ -11,10 +7,6 @@ const H = canvas.height;
 
 const RAINBOW = ['#ff4d6d', '#ff9f4d', '#ffde59', '#59ff8f', '#4dc9ff', '#b34dff'];
 
-// ---------------------------------------------------------------
-// Pixel-art cat sprite, built on a tiny offscreen canvas then
-// scaled up with imageSmoothingEnabled=false for a crisp retro look.
-// ---------------------------------------------------------------
 function buildCatSprite(legUp) {
   const pw = 24, ph = 16;
   const off = document.createElement('canvas');
@@ -22,32 +14,32 @@ function buildCatSprite(legUp) {
   const octx = off.getContext('2d');
   const px = (x, y, w, h, color) => { octx.fillStyle = color; octx.fillRect(x, y, w, h); };
 
-  // pop-tart body
-  px(1, 5, 15, 7, '#f4c790');           // tan body
-  px(1, 5, 15, 1, '#ff8fc4');           // top pink crust
-  px(1, 11, 15, 1, '#ff8fc4');          // bottom pink crust
-  px(0, 6, 1, 5, '#ff8fc4');            // left crust cap
-  // sprinkles
+  
+  px(1, 5, 15, 7, '#f4c790');           
+  px(1, 5, 15, 1, '#ff8fc4');           
+  px(1, 11, 15, 1, '#ff8fc4');          
+  px(0, 6, 1, 5, '#ff8fc4');            
+  
   px(4, 7, 1, 1, RAINBOW[0]);
   px(7, 9, 1, 1, RAINBOW[2]);
   px(10, 7, 1, 1, RAINBOW[4]);
   px(6, 6, 1, 1, RAINBOW[1]);
   px(9, 10, 1, 1, RAINBOW[5]);
 
-  // head
+  
   px(15, 3, 8, 8, '#fff6e8');
-  px(15, 2, 2, 2, '#fff6e8');            // left ear block
-  px(21, 2, 2, 2, '#fff6e8');            // right ear block
+  px(15, 2, 2, 2, '#fff6e8');            
+  px(21, 2, 2, 2, '#fff6e8');            
   px(15, 1, 1, 1, '#ffb3d9');
   px(22, 1, 1, 1, '#ffb3d9');
-  // face
-  px(17, 6, 1, 1, '#1a1a2e');            // eye
-  px(20, 6, 1, 1, '#1a1a2e');            // eye
-  px(18, 8, 2, 1, '#ff8fc4');            // mouth/cheek blush
+  
+  px(17, 6, 1, 1, '#1a1a2e');         
+  px(20, 6, 1, 1, '#1a1a2e');            
+  px(18, 8, 2, 1, '#ff8fc4');          
   px(16, 8, 1, 1, '#ffcfe6');
   px(22, 8, 1, 1, '#ffcfe6');
 
-  // legs (animate)
+  
   if (legUp) {
     px(3, 12, 2, 3, '#fff6e8');
     px(11, 12, 2, 2, '#fff6e8');
@@ -61,9 +53,6 @@ function buildCatSprite(legUp) {
 
 const CAT_FRAMES = [buildCatSprite(false), buildCatSprite(true)];
 
-// ---------------------------------------------------------------
-// Starfield background
-// ---------------------------------------------------------------
 const stars = Array.from({ length: 60 }, () => ({
   x: Math.random() * W,
   y: Math.random() * H,
@@ -71,17 +60,14 @@ const stars = Array.from({ length: 60 }, () => ({
   s: Math.random() * 0.4 + 0.15,
 }));
 
-// ---------------------------------------------------------------
-// Game state
-// ---------------------------------------------------------------
-const GRAVITY = 1400;       // px/s^2
-const FLAP_VELOCITY = -380; // px/s
+const GRAVITY = 1400;       
+const FLAP_VELOCITY = -380;
 const PIPE_GAP = 165;
 const PIPE_WIDTH = 56;
-const PIPE_SPEED = 150;     // px/s
-const PIPE_INTERVAL = 1450; // ms
+const PIPE_SPEED = 150;     
+const PIPE_INTERVAL = 1450; 
 
-let state = 'start'; // 'start' | 'playing' | 'over'
+let state = 'start'; 
 let cat, pipes, score, best, lastTime, spawnTimer, animTimer, animFrame, trailWave;
 
 const bestScoreStartEl = document.getElementById('bestScoreStart');
@@ -150,9 +136,6 @@ function endGame() {
   resetKaraoke();
 }
 
-// ---------------------------------------------------------------
-// Update / physics
-// ---------------------------------------------------------------
 function update(dt) {
   if (state !== 'playing') return;
 
@@ -179,13 +162,13 @@ function update(dt) {
   }
   pipes = pipes.filter(p => p.x > -PIPE_WIDTH);
 
-  // collisions: ceiling / floor
+  
   if (cat.y - cat.radius < 0 || cat.y + cat.radius > H) {
     endGame();
     return;
   }
 
-  // collisions: pipes
+  
   for (const p of pipes) {
     const withinX = cat.x + cat.radius > p.x && cat.x - cat.radius < p.x + PIPE_WIDTH;
     if (withinX) {
@@ -198,18 +181,16 @@ function update(dt) {
   }
 }
 
-// ---------------------------------------------------------------
-// Draw
-// ---------------------------------------------------------------
+
 function draw() {
-  // sky
+  
   const grad = ctx.createLinearGradient(0, 0, 0, H);
   grad.addColorStop(0, '#0a0e27');
   grad.addColorStop(1, '#171b3a');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  // stars
+
   for (const s of stars) {
     const twinkle = 0.5 + 0.5 * Math.sin(trailWave * 2 + s.x);
     ctx.fillStyle = `rgba(253,253,240,${0.3 + twinkle * 0.5})`;
@@ -221,7 +202,7 @@ function draw() {
   }
 
   if (state !== 'start') {
-    // rainbow trail behind the cat
+    
     const bands = RAINBOW.length;
     const bandH = 26 / bands;
     const trailStartX = Math.max(0, cat.x - 240);
@@ -231,12 +212,12 @@ function draw() {
       ctx.fillRect(trailStartX, cat.y - 13 + i * bandH + wobble, cat.x - trailStartX, bandH + 1);
     }
 
-    // pipes
+    
     for (const p of pipes) {
       drawPipe(p);
     }
 
-    // cat sprite
+    
     const frame = CAT_FRAMES[animFrame];
     const drawW = 72, drawH = 48;
     ctx.save();
@@ -246,7 +227,7 @@ function draw() {
     ctx.drawImage(frame, -drawW / 2, -drawH / 2, drawW, drawH);
     ctx.restore();
   } else {
-    // idle preview cat, gentle bob
+    
     const bob = Math.sin(trailWave * 2) * 6;
     ctx.drawImage(CAT_FRAMES[0], W / 2 - 48, H / 2 - 32 + bob, 96, 64);
   }
